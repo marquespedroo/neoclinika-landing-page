@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoClinika - A Gestão Inteligente para Clínicas Modernas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Figtree -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-main: #F6F5F3;
+            --color-primary: #405D5B;
+            --color-secondary: #80A09E;
+            --color-text: #333333;
+            --color-white: #FFFFFF;
+            --color-border: #e5e7eb; /* gray-200 */
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Figtree', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--color-text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* --- Animações de Scroll --- */
+        .animate-section .animate-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1), transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            transition-delay: var(--delay, 0s);
+        }
+        .animate-section.is-visible .animate-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Botões Elegantes --- */
+        .cta-button {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #3a5451;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(64, 93, 91, 0.2);
+        }
+
+        /* --- Mockup Interativo --- */
+        .mockup-sticky-container {
+            position: sticky;
+            top: 8rem; /* Alinha com o header */
+            height: 80vh;
+        }
+        .mockup-screen img {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .feature-text-block {
+            padding-bottom: 50vh; /* Espaçamento para garantir o trigger do scroll */
+        }
+
+        /* --- FAQ Acordeão --- */
+        .faq-item .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; }
+        .faq-item.open .faq-answer { max-height: 1000px; }
+        .faq-item.open .faq-icon { transform: rotate(135deg); }
+        .faq-icon { transition: transform 0.3s ease; }
+
+        /* --- Modal --- */
+        #demo-modal { transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========== HEADER ========== -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAARlJREFUeJzt2sENglAQBEEI6sJvBEewBNdwCI/gBE/gCI7gA7w3gY2UthPl8/e5nZk3dwmy58N7LgEAAAAAAAAAAAAAAAAAAAB+qoqn158Anl1/AsjR5s2Lp/cPAD/qne//fAI4t3kDhLd5A4R327yHT1/cAEI2byDXt/kAhLd5A8I7eQOEtxsACGs2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCHf7Vo//wBNs3oBgbN6AYP/m/V/kG3gCAAAAAAAAAAAAAAAAAAAA+KcvYs8bI2iZYv0AAAAASUVORK5CYII=" alt="NeoClinika Symbol" class="h-7 w-7">
+                <span class="text-2xl font-bold" style="color: var(--color-primary);">NeoClinika</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#funcionalidades" class="hover:text-gray-900 transition-colors">Funcionalidades</a>
+                <a href="#faq" class="hover:text-gray-900 transition-colors">FAQ</a>
+            </div>
+            <button class="cta-button hidden md:inline-block px-5 py-2.5 rounded-lg font-semibold text-sm open-modal-btn">
+                Solicite uma Demonstração
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section class="py-24 md:py-32 animate-section" id="inicio">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="animate-item text-4xl md:text-6xl font-extrabold mb-4" style="color: var(--color-primary); line-height: 1.15;">
+                    A gestão da sua clínica, reinventada com Inteligência Artificial.
+                </h1>
+                <p class="animate-item max-w-3xl mx-auto text-xl md:text-2xl text-gray-600 mb-8" style="--delay: 0.2s;">
+                    Otimize agendamentos, finanças e a experiência do paciente. Liberte sua equipe da burocracia para focar no que realmente importa: cuidar de pessoas.
+                </p>
+                <div class="animate-item" style="--delay: 0.4s;">
+                    <button class="cta-button px-8 py-4 text-lg rounded-lg font-bold open-modal-btn">
+                        Solicite uma Demonstração Gratuita
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SEÇÃO DE FUNCIONALIDADES INTERATIVAS ========== -->
+        <section class="py-20" id="funcionalidades">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="space-y-20 text-center md:text-left">
+                    <!-- Bloco 1 -->
+                    <div class="animate-section">
+                        <div class="animate-item">
+                            <i data-lucide="bot" class="w-10 h-10 mb-4 mx-auto md:mx-0" style="color: var(--color-primary);"></i>
+                            <h3 class="text-3xl font-bold mb-4" style="color: var(--color-primary);">Agendamento Inteligente com IA</h3>
+                            <p class="text-lg text-gray-600">Deixe a inteligência artificial cuidar da sua agenda. Nosso chatbot integrado ao WhatsApp atende pacientes 24/7, confirma consultas e otimiza horários, reduzindo no-shows em até 70% e liberando sua equipe para o atendimento humanizado.</p>
+                        </div>
+                    </div>
+                    <!-- Bloco 2 -->
+                    <div class="animate-section">
+                         <div class="animate-item" style="--delay: 0.2s;">
+                            <i data-lucide="file-text" class="w-10 h-10 mb-4 mx-auto md:mx-0" style="color: var(--color-primary);"></i>
+                            <h3 class="text-3xl font-bold mb-4" style="color: var(--color-primary);">Prontuário Eletrônico Completo</h3>
+                            <p class="text-lg text-gray-600">Acesse o histórico completo do paciente de forma rápida e segura. Prontuários personalizáveis, com anexos e total conformidade com a LGPD, garantindo agilidade no atendimento e a segurança dos dados.</p>
+                        </div>
+                    </div>
+                    <!-- Bloco 3 -->
+                    <div class="animate-section">
+                        <div class="animate-item" style="--delay: 0.4s;">
+                            <i data-lucide="trending-up" class="w-10 h-10 mb-4 mx-auto md:mx-0" style="color: var(--color-primary);"></i>
+                            <h3 class="text-3xl font-bold mb-4" style="color: var(--color-primary);">Gestão Financeira Otimizada</h3>
+                            <p class="text-lg text-gray-600">Controle suas receitas, despesas e repasses com precisão. Nossos relatórios inteligentes e análises preditivas oferecem uma visão clara da saúde financeira da sua clínica, minimizando perdas com glosas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SEÇÃO BENEFÍCIOS QUANTIFICÁVEIS ========== -->
+        <section class="py-20 bg-white animate-section" id="resultados">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="animate-item text-3xl md:text-4xl font-bold mb-12" style="color: var(--color-primary);">Resultados Reais para Sua Clínica</h2>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="animate-item" style="--delay: 0.2s;">
+                        <p class="text-5xl md:text-7xl font-extrabold" style="color: var(--color-primary);"><span class="counter" data-target="30">0</span>%+</p>
+                        <p class="text-lg font-semibold mt-2">Aumento na Eficiência da Recepção</p>
+                    </div>
+                    <div class="animate-item" style="--delay: 0.4s;">
+                        <p class="text-5xl md:text-7xl font-extrabold" style="color: var(--color-primary);"><span class="counter" data-target="70">0</span>%-</p>
+                        <p class="text-lg font-semibold mt-2">Redução de No-Shows</p>
+                    </div>
+                    <div class="animate-item" style="--delay: 0.6s;">
+                        <p class="text-5xl md:text-7xl font-extrabold" style="color: var(--color-primary);"><span class="counter" data-target="20">0</span>%+</p>
+                        <p class="text-lg font-semibold mt-2">Otimização da Ocupação da Agenda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== SEÇÃO DEPOIMENTOS (REMOVIDA) ========== -->
+        
+        <!-- ========== SEÇÃO FAQ ========== -->
+        <section class="py-20 bg-white animate-section" id="faq">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="animate-item text-3xl md:text-4xl font-bold text-center mb-12" style="color: var(--color-primary);">Perguntas Frequentes</h2>
+                <div class="space-y-4">
+                    <div class="animate-item faq-item border-b" style="--delay: 0.2s;"><button class="faq-question w-full flex justify-between items-center text-left py-4"><span class="text-lg font-semibold">O NeoClinika é adequado para clínicas de todos os tamanhos?</span><i data-lucide="plus" class="faq-icon w-6 h-6" style="color: var(--color-secondary);"></i></button><div class="faq-answer pt-2 pb-4 text-gray-600"><p>Sim! O NeoClinika é uma solução escalável e ideal para clínicas de pequeno e médio porte, adaptando-se perfeitamente às suas necessidades.</p></div></div>
+                    <div class="animate-item faq-item border-b" style="--delay: 0.3s;"><button class="faq-question w-full flex justify-between items-center text-left py-4"><span class="text-lg font-semibold">Como funciona a implementação e o suporte?</span><i data-lucide="plus" class="faq-icon w-6 h-6" style="color: var(--color-secondary);"></i></button><div class="faq-answer pt-2 pb-4 text-gray-600"><p>Nossa equipe oferece um processo de implementação guiado e personalizado. Além disso, você terá acesso a um suporte técnico dedicado e humanizado.</p></div></div>
+                    <div class="animate-item faq-item border-b" style="--delay: 0.4s;"><button class="faq-question w-full flex justify-between items-center text-left py-4"><span class="text-lg font-semibold">O sistema é seguro e está em conformidade com a LGPD?</span><i data-lucide="plus" class="faq-icon w-6 h-6" style="color: var(--color-secondary);"></i></button><div class="faq-answer pt-2 pb-4 text-gray-600"><p>Absolutamente. A segurança e a privacidade dos dados são nossas maiores prioridades. O NeoClinika está 100% em conformidade com a LGPD.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA FINAL ========== -->
+        <section class="py-20 animate-section" id="cta-final">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="animate-item text-3xl md:text-4xl font-bold mb-4" style="color: var(--color-primary);">Pronto para transformar a gestão da sua clínica?</h2>
+                <p class="animate-item max-w-2xl mx-auto text-lg text-gray-600 mb-8" style="--delay: 0.2s;">Junte-se às clínicas que já estão revolucionando seu atendimento. Sua jornada para o futuro da gestão começa aqui.</p>
+                <div class="animate-item" style="--delay: 0.4s;">
+                    <button class="cta-button px-10 py-4 text-lg rounded-lg font-bold open-modal-btn">
+                        Agende Sua Demonstração Gratuita Agora!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="py-12" style="background-color: #333333; color: var(--color-white);">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAARlJREFUeJzt2sENglAQBEEI6sJvBEewBNdwCI/gBE/gCI7gA7w3gY2UthPl8/e5nZk3dwmy58N7LgEAAAAAAAAAAAAAAAAAAAB+qoqn158Anl1/AsjR5s2Lp/cPAD/qne//fAI4t3kDhLd5A4R327yHT1/cAEI2byDXt/kAhLd5A8I7eQOEtxsACGs2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCGu2AwhrtgMIa7YDCHf7Vo//wBNs3oBgbN6AYP/m/V/kG3gCAAAAAAAAAAAAAAAAAAAA+KcvYs8bI2iZYv0AAAAASUVORK5CYII=" alt="NeoClinika Symbol" class="h-10 w-auto mx-auto mb-4">
+            <p>NeoClinika © 2025. Todos os direitos reservados.</p>
+            <div class="mt-4 space-x-4"><a href="#" class="opacity-70 hover:opacity-100">Política de Privacidade</a><a href="#" class="opacity-70 hover:opacity-100">Termos de Uso</a></div>
+        </div>
+    </footer>
+
+    <!-- ========== MODAL DE DEMONSTRAÇÃO ========== -->
+    <div id="demo-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md m-4">
+            <div class="flex justify-between items-center mb-6"><h3 class="text-2xl font-bold" style="color: var(--color-primary);">Agende sua Demonstração</h3><button id="close-modal-btn" class="text-gray-500 hover:text-gray-800"><i data-lucide="x" class="w-6 h-6"></i></button></div>
+            <form><div class="space-y-4"><input type="text" placeholder="Nome Completo" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2" style="--tw-ring-color: var(--color-primary);"><input type="email" placeholder="E-mail Profissional" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2" style="--tw-ring-color: var(--color-primary);"><input type="tel" placeholder="Telefone (com DDD)" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2" style="--tw-ring-color: var(--color-primary);"><input type="text" placeholder="Nome da Clínica" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2" style="--tw-ring-color: var(--color-primary);"><button type="submit" class="cta-button w-full p-3 text-lg rounded-lg font-bold">Agendar Minha Demonstração</button></div></form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // Animação de Scroll Genérica
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.animate-section').forEach(el => observer.observe(el));
+
+            // Animação de Contagem
+            const counterObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = +el.getAttribute('data-target');
+                        let current = 0;
+                        const duration = 1500;
+                        const stepTime = Math.max(1, Math.floor(duration / target));
+                        const timer = setInterval(() => {
+                            current += 1;
+                            el.textContent = current;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            }
+                        }, stepTime);
+                        obs.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.8 });
+            document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+            // Lógica do FAQ
+            document.querySelectorAll('.faq-question').forEach(button => {
+                button.addEventListener('click', () => button.parentElement.classList.toggle('open'));
+            });
+
+            // Lógica do Modal
+            const modal = document.getElementById('demo-modal');
+            const openButtons = document.querySelectorAll('.open-modal-btn');
+            const closeButton = document.getElementById('close-modal-btn');
+            const openModal = () => modal.classList.remove('opacity-0', 'pointer-events-none');
+            const closeModal = () => modal.classList.add('opacity-0', 'pointer-events-none');
+            openButtons.forEach(btn => btn.addEventListener('click', openModal));
+            closeButton.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
+
